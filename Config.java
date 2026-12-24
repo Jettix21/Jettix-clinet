@@ -17,7 +17,7 @@ public class Config {
     public int theme = 0;
     public boolean fps = true, armor = false, food = false, keys = false, freelook = true, hideBoard = false;
     public float boardScale = 0.5f, boardY = 0.5f;
-    public String skinName = "", channel = "", apiKey = "";
+    public String skinName = "", channel = "", spotify = "";
     public static final int[] THEMES = {0x5CD6FF, 0xA77BFF, 0xFF6FA5, 0x4DF0B4};
     public int accent() { return 0xFF000000 | THEMES[Math.floorMod(theme, THEMES.length)]; }
 

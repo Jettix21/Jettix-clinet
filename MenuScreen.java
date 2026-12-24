@@ -4,7 +4,7 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.network.chat.Component;
 
 public class MenuScreen extends PanelScreen {
-    private static final String[] TABS = {"Mods", "Skins", "Capes", "HUD", "Keys", "Board", "Text", "Subs", "Style"};
+    private static final String[] TABS = {"Mods", "Skins", "Capes", "HUD", "Keys", "Board", "Text", "Social", "Style"};
     private static final String LINK = "https://www.youtube.com/results?search_query=Jettix";
     private static int tab = 0;
 
@@ -78,13 +78,14 @@ public class MenuScreen extends PanelScreen {
                 handle.setValue(c.channel);
                 handle.setResponder(t -> c.channel = t);
                 addRenderableWidget(handle);
-                EditBox key = new EditBox(font, x, y + 27, w, 20, Component.literal("YouTube API key"));
-                key.setMaxLength(80);
-                key.setHint(Component.literal("YouTube API key"));
-                key.setValue(c.apiKey);
-                key.setResponder(t -> c.apiKey = t);
-                addRenderableWidget(key);
-                addRenderableWidget(FlatWidget.toggle(x, y + 54, w, "LIVE badge", () -> c.live, () -> c.live = !c.live));
+                EditBox music = new EditBox(font, x, y + 54, w, 20, Component.literal("Spotify link"));
+                music.setMaxLength(200);
+                music.setHint(Component.literal("Paste Spotify playlist link"));
+                music.setValue(c.spotify);
+                music.setResponder(t -> c.spotify = t);
+                addRenderableWidget(music);
+                addRenderableWidget(FlatWidget.button(x, y + 81, w, "Open my Spotify", () -> Extras.openSpotify(c.spotify.trim())));
+                addRenderableWidget(FlatWidget.toggle(x, y + 27, w, "LIVE badge", () -> c.live, () -> c.live = !c.live));
             }
             case 8 -> {
                 String[] names = {"Ice", "Violet", "Rose", "Mint"};

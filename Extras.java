@@ -61,20 +61,31 @@ public class Extras {
         });
     }
 
-    /** Refreshes at most once a minute. */
+    /** Reads the public channel page, at most once a minute. No API key. */
     public static void updateSubs() {
-        Config c = Config.INSTANCE;
-        if (c.channel.isBlank() || c.apiKey.isBlank() || System.currentTimeMillis() - lastSubs < 60_000) return;
+        String handle = Config.INSTANCE.channel.trim().replace("@", "");
+        if (!handle.matches("[\\w.-]{3,30}") || System.currentTimeMillis() - lastSubs < 60_000) return;
         lastSubs = System.currentTimeMillis();
         CompletableFuture.runAsync(() -> {
             try {
-                subs = json("https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle="
-                        + URLEncoder.encode(c.channel.trim(), StandardCharsets.UTF_8) + "&key=" + c.apiKey.trim())
-                        .getAsJsonArray("items").get(0).getAsJsonObject()
-                        .getAsJsonObject("statistics").get("subscriberCount").getAsString() + " subscribers";
+                var req = HttpRequest.newBuilder(URI.create("https://www.youtube.com/@" + handle))
+                        .header("User-Agent", "Mozilla/5.0").header("Accept-Language", "en-US")
+                        .header("Cookie", "SOCS=CAI").build();
+                String page = HTTP.send(req, HttpResponse.BodyHandlers.ofString()).body();
+                var m = java.util.regex.Pattern.compile("([0-9][0-9.,]*[KMB]?) subscribers?\\b").matcher(page);
+                subs = m.find() ? m.group(1) + " subscribers" : "Subscriber count not found";
             } catch (Exception e) {
-                subs = "Check handle / API key";
+                subs = "Couldn't reach YouTube";
             }
         });
+    }
+
+    public static void openSpotify(String link) {
+        if (!link.startsWith("https://open.spotify.com/")) return;
+        try {
+            new ProcessBuilder("rundll32", "url.dll,FileProtocolHandler", link).start();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
