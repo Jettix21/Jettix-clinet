@@ -1,6 +1,6 @@
 package dev.highlighter;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public class ColorScreen extends PanelScreen {
     public ColorScreen() { super("Highlighter color"); }
@@ -19,12 +19,12 @@ public class ColorScreen extends PanelScreen {
             c.aurora = true; c.hue = 0.52f; c.saturation = 0.75f; c.brightness = 1f;
         }));
         addRenderableWidget(FlatWidget.button(x + 101, top + 152, 95, "Back",
-                () -> minecraft.setScreen(new MenuScreen())));
+                () -> minecraft.gui.setScreen(new MenuScreen())));
     }
 
     @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
-        super.render(g, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
+        super.extractRenderState(g, mouseX, mouseY, delta);
         g.fill(left + 12, top + 130, left + W - 12, top + 144, 0xFF000000 | Config.INSTANCE.color());
     }
 }
