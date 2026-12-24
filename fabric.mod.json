@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "highlighter",
-  "version": "1.1.0",
-  "name": "Utility Menu",
+  "version": "3.0.0",
+  "name": "Jet Client",
+  "icon": "assets/highlighter/icon.png",
   "environment": "client",
   "entrypoints": { "client": ["dev.highlighter.UtilityMod"] },
   "mixins": ["highlighter.mixins.json"],

@@ -12,7 +12,7 @@ import net.minecraft.util.Mth;
 /** One flat style for buttons, toggles and sliders. */
 public class FlatWidget extends AbstractWidget {
     private Runnable click;
-    private BooleanSupplier state;
+    private BooleanSupplier state, selected;
     private Supplier<Float> value;
     private Consumer<Float> setter;
 
@@ -32,6 +32,12 @@ public class FlatWidget extends AbstractWidget {
         return f;
     }
 
+    public static FlatWidget toggleTab(int x, int y, int w, String label, BooleanSupplier on, Runnable click) {
+        FlatWidget f = button(x, y, w, label, click);
+        f.selected = on;
+        return f;
+    }
+
     public static FlatWidget slider(int x, int y, int w, String label, Supplier<Float> value, Consumer<Float> setter) {
         FlatWidget f = new FlatWidget(x, y, w, label);
         f.value = value;
@@ -41,12 +47,14 @@ public class FlatWidget extends AbstractWidget {
 
     @Override
     protected void extractWidgetRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
-        int x = getX(), y = getY(), accent = 0xFF000000 | Config.INSTANCE.color();
-        g.fill(x, y, x + width, y + height, isHovered() ? 0xFF2C3040 : 0xFF222531);
+        int x = getX(), y = getY(), accent = Config.INSTANCE.accent();
+        g.fill(x, y, x + width, y + height, isHovered() ? 0x40FFFFFF : 0x22FFFFFF);
         if (value != null) {
             g.fill(x, y + height - 3, x + (int) (width * value.get()), y + height, accent);
         }
+        g.fill(x, y, x + width, y + 1, 0x30FFFFFF);
         g.text(Minecraft.getInstance().font, getMessage(), x + 8, y + 6, 0xFFE8EAF2, false);
+        if (selected != null && selected.getAsBoolean()) g.fill(x, y, x + 2, y + height, accent);
         if (state != null) {
             boolean on = state.getAsBoolean();
             int sx = x + width - 30;
